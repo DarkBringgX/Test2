@@ -1,5 +1,5 @@
 
-name: Build Watcher Skeleton Diagnostic APK
+name: Build Watcher Skeleton Parser Stage 1 APK
 
 on:
   workflow_dispatch:
@@ -9,26 +9,41 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Extract diagnostic project ZIP
+      - name: Verify source ZIP
         run: |
-          unzip -q WatcherViewer-Skeleton-Diagnostic.zip -d project
+          test -f WatcherViewer-Skeleton-Parser-Stage1.zip
+          echo "Parser Stage 1 source ZIP found."
 
-      - uses: actions/setup-java@v4
+      - name: Extract parser project
+        run: |
+          mkdir -p project
+          unzip -q WatcherViewer-Skeleton-Parser-Stage1.zip -d project
+
+      - name: Show project files
+        run: |
+          find project -maxdepth 3 -type f | head -100
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Build diagnostic APK
+      - name: Build APK
         working-directory: project
         run: gradle assembleDebug
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          name: Watcher-Skeleton-Diagnostic-APK
+          name: Watcher-Skeleton-Parser-Stage1-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
