@@ -1,5 +1,5 @@
 
-name: Build Watcher Parser Stage 3 APK
+name: Build Watcher Stage 4
 
 on:
   workflow_dispatch:
@@ -7,14 +7,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract Stage 3 project
+      - name: Extract project
         run: |
           mkdir -p project
-          unzip -q WatcherViewer-Skeleton-Parser-Stage3.zip -d project
+          unzip -q WatcherViewer-Stage4-Atlas-Inspector.zip -d project
 
       - uses: actions/setup-java@v4
         with:
@@ -31,6 +30,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Watcher-Parser-Stage3-APK
+          name: Watcher-Stage4-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
