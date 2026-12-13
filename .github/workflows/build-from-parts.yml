@@ -13,9 +13,8 @@ jobs:
 
       - name: Reassemble project ZIP
         run: |
-          cat WatcherViewerAndroid-Source.zip.part* > source.zip
-          unzip -q source.zip -d project
-          sed -i 's#watcher/#watcher/watcher_sts/#g' project/app/src/main/assets/index.html
+          cat WatcherViewerAndroid-External-Part*.bin > source.zip
+unzip -q source.zip -d project
 
       - uses: actions/setup-java@v4
         with:
