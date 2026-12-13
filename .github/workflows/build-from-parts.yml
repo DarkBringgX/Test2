@@ -1,5 +1,5 @@
 
-name: Build Watcher Parser Stage 2 Fixed APK
+name: Build Watcher Parser Stage 3 APK
 
 on:
   workflow_dispatch:
@@ -11,10 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract fixed project
+      - name: Extract Stage 3 project
         run: |
           mkdir -p project
-          unzip -q WatcherViewer-Skeleton-Parser-Stage2-Fix.zip -d project
+          unzip -q WatcherViewer-Skeleton-Parser-Stage3.zip -d project
 
       - uses: actions/setup-java@v4
         with:
@@ -31,6 +31,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Watcher-Parser-Stage2-Fixed-APK
+          name: Watcher-Parser-Stage3-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
