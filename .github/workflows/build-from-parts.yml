@@ -18,7 +18,7 @@ jobs:
       - name: Extract Stage 7
         run: |
           mkdir -p project
-          unzip -o WatcherViewer-Stage11-Battle-Mode.zip -d project
+          unzip -o WatcherViewer-Stage11-Battle-Scene.zip -d project
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
