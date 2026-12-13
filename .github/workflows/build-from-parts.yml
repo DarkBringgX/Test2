@@ -18,7 +18,7 @@ jobs:
       - name: Extract Stage 7
         run: |
           mkdir -p project
-          unzip -o WatcherViewer-Stage9-Clean-Preview.zip -d project
+          unzip -o WatcherViewer-Stage10-Auto-Frame.zip -d project
 
       - name: Setup Java
         uses: actions/setup-java@v4
