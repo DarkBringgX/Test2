@@ -11,9 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract project ZIP
+            - name: Extract project ZIP
         run: |
-          unzip -q WatcherViewerAndroid-External-Fix.zip -d project
+          unzip -q WatcherViewer-Importer-DebugFix.zip -d project
 
       - uses: actions/setup-java@v4
         with:
