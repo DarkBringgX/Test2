@@ -1,5 +1,5 @@
 
-name: Build Watcher Stage 4
+name: Build Watcher Stage 5
 
 on:
   workflow_dispatch:
@@ -10,10 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract project
+      - name: Extract Stage 5
         run: |
           mkdir -p project
-          unzip -q WatcherViewer-Stage4-Atlas-Inspector.zip -d project
+          unzip -q WatcherViewer-Stage5-Geometry-Inspector.zip -d project
 
       - uses: actions/setup-java@v4
         with:
@@ -30,5 +30,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Watcher-Stage4-APK
+          name: Watcher-Stage5-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
