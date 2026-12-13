@@ -13,7 +13,7 @@ jobs:
 
       - name: Extract project ZIP
         run: |
-          unzip -q WatcherViewerAndroid-External-Source.zip -d project
+          unzip -q WatcherViewerAndroid-External-Fix.zip -d project
 
       - uses: actions/setup-java@v4
         with:
