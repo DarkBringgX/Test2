@@ -15,6 +15,7 @@ jobs:
         run: |
           cat WatcherViewerAndroid-Source.zip.part* > source.zip
           unzip -q source.zip -d project
+          sed -i 's#watcher/#watcher/watcher_sts/#g' project/app/src/main/assets/index.html
 
       - uses: actions/setup-java@v4
         with:
