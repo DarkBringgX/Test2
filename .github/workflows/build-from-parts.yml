@@ -1,5 +1,5 @@
 
-name: Build Watcher APK
+name: Build Watcher Skeleton Diagnostic APK
 
 on:
   workflow_dispatch:
@@ -11,9 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract project ZIP
+      - name: Extract diagnostic project ZIP
         run: |
-          unzip -q WatcherViewer-Base64-DebugFix.zip -d project
+          unzip -q WatcherViewer-Skeleton-Diagnostic.zip -d project
 
       - uses: actions/setup-java@v4
         with:
@@ -24,11 +24,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
+      - name: Build diagnostic APK
         working-directory: project
         run: gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Watcher-Viewer-APK
+          name: Watcher-Skeleton-Diagnostic-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
