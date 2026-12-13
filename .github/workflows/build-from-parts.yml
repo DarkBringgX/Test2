@@ -18,7 +18,7 @@ jobs:
       - name: Extract Stage 7
         run: |
           mkdir -p project
-          unzip -o WatcherViewer-Stage7-Binary-Bridge.zip -d project
+          unzip -o WatcherViewer-Stage8-Character-Viewer.zip -d project
 
       - name: Setup Java
         uses: actions/setup-java@v4
