@@ -11,10 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Reassemble project ZIP
+      - name: Extract project ZIP
         run: |
-          cat WatcherViewerAndroid-External-Part*.bin > source.zip
-          unzip -q source.zip -d project
+          unzip -q WatcherViewerAndroid-External-Source.zip -d project
 
       - uses: actions/setup-java@v4
         with:
